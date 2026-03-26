@@ -1,16 +1,34 @@
-import React from 'react';
-import { Router } from 'react-router-dom';
+import React, { useState } from 'react';
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import PatientStratification from './pages/PatientStratification';
+import ClinicalDecisionSupport from './pages/ClinicalDecisionSupport';
+import RealWorldEvidence from './pages/RealWorldEvidence';
+import TrialEnrichment from './pages/TrialEnrichment';
+import Settings from './pages/Settings';
 
-import GlobalStyles from './assets/styles/global';
-import Routes from './routes';
-import history from './routes/history';
+// Page mapping
+const pages = {
+  dashboard: Dashboard,
+  stratification: PatientStratification,
+  cds: ClinicalDecisionSupport,
+  rwe: RealWorldEvidence,
+  trials: TrialEnrichment,
+  settings: Settings
+};
 
 export default function App() {
-  return (
-    <Router history={history}>
-      <GlobalStyles />
+  const [currentPage, setCurrentPage] = useState('dashboard');
 
-      <Routes />
-    </Router>
+  const handleNavigate = (pageId) => {
+    setCurrentPage(pageId);
+  };
+
+  const PageComponent = pages[currentPage] || Dashboard;
+
+  return (
+    <Layout currentPage={currentPage} onNavigate={handleNavigate}>
+      <PageComponent />
+    </Layout>
   );
 }
